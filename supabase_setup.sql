@@ -26,20 +26,20 @@ drop policy if exists "Admin can insert products" on public.products;
 create policy "Admin can insert products"
 on public.products for insert
 to authenticated
-with check ((auth.jwt() ->> 'email') = 'TU_CORREO_ADMIN');
+with check ((auth.jwt() ->> 'email') = 'duvanbello031@gmail.com');
 
 drop policy if exists "Admin can update products" on public.products;
 create policy "Admin can update products"
 on public.products for update
 to authenticated
-using ((auth.jwt() ->> 'email') = 'TU_CORREO_ADMIN')
-with check ((auth.jwt() ->> 'email') = 'TU_CORREO_ADMIN');
+using ((auth.jwt() ->> 'email') = 'duvanbello031@gmail.com')
+with check ((auth.jwt() ->> 'email') = 'duvanbello031@gmail.com');
 
 drop policy if exists "Admin can delete products" on public.products;
 create policy "Admin can delete products"
 on public.products for delete
 to authenticated
-using ((auth.jwt() ->> 'email') = 'TU_CORREO_ADMIN');
+using ((auth.jwt() ->> 'email') = 'duvanbello031@gmail.com');
 
 -- Bucket público para que las fotos se vean en el catálogo.
 insert into storage.buckets (id, name, public)
@@ -58,17 +58,17 @@ drop policy if exists "Admin can upload product images" on storage.objects;
 create policy "Admin can upload product images"
 on storage.objects for insert
 to authenticated
-with check (bucket_id = 'product-images' and (auth.jwt() ->> 'email') = 'TU_CORREO_ADMIN');
+with check (bucket_id = 'product-images' and (auth.jwt() ->> 'email') = 'duvanbello031@gmail.com');
 
 drop policy if exists "Admin can update product images" on storage.objects;
 create policy "Admin can update product images"
 on storage.objects for update
 to authenticated
-using (bucket_id = 'product-images' and (auth.jwt() ->> 'email') = 'TU_CORREO_ADMIN')
-with check (bucket_id = 'product-images' and (auth.jwt() ->> 'email') = 'TU_CORREO_ADMIN');
+using (bucket_id = 'product-images' and (auth.jwt() ->> 'email') = 'duvanbello031@gmail.com')
+with check (bucket_id = 'product-images' and (auth.jwt() ->> 'email') = 'duvanbello031@gmail.com');
 
 drop policy if exists "Admin can delete product images" on storage.objects;
 create policy "Admin can delete product images"
 on storage.objects for delete
 to authenticated
-using (bucket_id = 'product-images' and (auth.jwt() ->> 'email') = 'TU_CORREO_ADMIN');
+using (bucket_id = 'product-images' and (auth.jwt() ->> 'email') = 'duvanbello031@gmail.com');
